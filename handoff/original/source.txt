@@ -1,0 +1,2 @@
+scene trial { assign lead, group to west; share token meetup; if lead.crosses then move meetup east; wait group at meetup; check transfer within 6 }
+probe transfer, wait_time

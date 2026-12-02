@@ -1,0 +1,3393 @@
+{
+  "format": "scenelang-handoff-evidence/1",
+  "tool": {
+    "name": "scenelang",
+    "version": "1.0.0"
+  },
+  "targets": [
+    "missed_meetup",
+    "shorter_wait"
+  ],
+  "boundary": {
+    "package_folder": "/workspace/fixtures/script_b",
+    "source_sha256": "02d48ed08506afd521dda1942bba7487b65b0b385c1a46d4c7e73c3c272fc40f",
+    "scenario_sha256": "4421899a3ac682a29801de51b43608e3d79aaf76a9d60604b3392a9bcfdae3e0",
+    "comparison_old": "b_old",
+    "comparison_candidate": "b_rev",
+    "replay_runs": [
+      "b_old",
+      "b_rev"
+    ],
+    "tool": "scenelang 1.0.0",
+    "rule": "结论仅在上述字节指纹与运行记录构成的重放边界内有效；换脚本/换对照运行必须重新编译与核定。"
+  },
+  "source": {
+    "source_name": "source.txt",
+    "sha256": "02d48ed08506afd521dda1942bba7487b65b0b385c1a46d4c7e73c3c272fc40f",
+    "reduced_scene": "reduced.scene",
+    "original_copy": "original/source.txt"
+  },
+  "scenario": {
+    "sha256": "4421899a3ac682a29801de51b43608e3d79aaf76a9d60604b3392a9bcfdae3e0",
+    "original_copy": "original/scenario.json"
+  },
+  "model": {
+    "id": "mapB",
+    "valid_vars": [
+      "crosses",
+      "delay",
+      "night"
+    ],
+    "max_delay": 6,
+    "checks": [
+      {
+        "var": "lead.crosses",
+        "type": "bool"
+      },
+      {
+        "var": "group.delay",
+        "type": "int"
+      },
+      {
+        "var": "staff.night",
+        "type": "bool"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "id": "b_old",
+      "inputs": {
+        "lead": {
+          "crosses": true
+        },
+        "group": {
+          "delay": 3
+        },
+        "staff": {
+          "night": true
+        }
+      },
+      "times": [
+        [
+          "move",
+          3
+        ],
+        [
+          "wait",
+          5
+        ]
+      ],
+      "meetup": "east"
+    },
+    {
+      "id": "b_rev",
+      "inputs": {
+        "lead": {
+          "crosses": true
+        },
+        "group": {
+          "delay": 3
+        },
+        "staff": {
+          "night": true
+        }
+      },
+      "times": [
+        [
+          "move",
+          2
+        ],
+        [
+          "wait",
+          4
+        ]
+      ],
+      "meetup": "east"
+    }
+  ],
+  "comparison": {
+    "old": "b_old",
+    "candidate": "b_rev",
+    "questions": [
+      "missed_meetup",
+      "shorter_wait"
+    ]
+  },
+  "prior": [
+    {
+      "ref": "RE2",
+      "run": "b_old",
+      "scope": [
+        "missed_meetup"
+      ],
+      "contract": "mapB-v1"
+    }
+  ],
+  "plan": {
+    "scene_name": "gala",
+    "targets": [
+      "missed_meetup",
+      "shorter_wait"
+    ],
+    "probes": [
+      "transfer",
+      "wait_time"
+    ],
+    "statements": [
+      {
+        "id": "n1",
+        "kind": "assign",
+        "span": {
+          "start": 13,
+          "end": 39,
+          "line": 1,
+          "col": 14,
+          "end_line": 1,
+          "end_col": 39,
+          "location": "1:14"
+        },
+        "text": "assign lead, group to west",
+        "targets": [
+          "lead",
+          "group"
+        ],
+        "value": "west",
+        "value_raw": "west"
+      },
+      {
+        "id": "n3",
+        "kind": "share_token",
+        "span": {
+          "start": 74,
+          "end": 92,
+          "line": 1,
+          "col": 75,
+          "end_line": 1,
+          "end_col": 92,
+          "location": "1:75"
+        },
+        "text": "share token meetup",
+        "name": "meetup",
+        "initial": null,
+        "initial_raw": null
+      },
+      {
+        "id": "n11",
+        "kind": "if",
+        "span": {
+          "start": 177,
+          "end": 214,
+          "line": 1,
+          "col": 178,
+          "end_line": 1,
+          "end_col": 214,
+          "location": "1:178"
+        },
+        "text": "if lead.crosses then move meetup east",
+        "condition": {
+          "id": "n9",
+          "kind": "ref",
+          "span": {
+            "start": 180,
+            "end": 192,
+            "line": 1,
+            "col": 181,
+            "end_line": 1,
+            "end_col": 192,
+            "location": "1:181"
+          },
+          "text": "lead.crosses",
+          "ref": "lead.crosses"
+        },
+        "then": {
+          "id": "n10",
+          "kind": "move",
+          "span": {
+            "start": 198,
+            "end": 214,
+            "line": 1,
+            "col": 199,
+            "end_line": 1,
+            "end_col": 214,
+            "location": "1:199"
+          },
+          "text": "move meetup east",
+          "token": "meetup",
+          "value": "east",
+          "value_raw": "east"
+        },
+        "else": null
+      },
+      {
+        "id": "n12",
+        "kind": "wait",
+        "span": {
+          "start": 216,
+          "end": 236,
+          "line": 1,
+          "col": 217,
+          "end_line": 1,
+          "end_col": 236,
+          "location": "1:217"
+        },
+        "text": "wait group at meetup",
+        "actor": "group",
+        "token": "meetup"
+      },
+      {
+        "id": "n13",
+        "kind": "check",
+        "span": {
+          "start": 238,
+          "end": 261,
+          "line": 1,
+          "col": 239,
+          "end_line": 1,
+          "end_col": 261,
+          "location": "1:239"
+        },
+        "text": "check transfer within 8",
+        "metric": "transfer",
+        "bound": 8.0,
+        "op": "le"
+      }
+    ],
+    "source_sha256": "02d48ed08506afd521dda1942bba7487b65b0b385c1a46d4c7e73c3c272fc40f"
+  },
+  "slice": {
+    "targets": [
+      "missed_meetup",
+      "shorter_wait"
+    ],
+    "retained_body_ids": [
+      "n1",
+      "n3",
+      "n11",
+      "n12",
+      "n13"
+    ],
+    "retained_probe_names": [
+      "transfer",
+      "wait_time"
+    ],
+    "reasons": {
+      "n12": [
+        "anchor:missed_meetup 结论的 wait 绑定观测",
+        "共享对象 meetup 的另一个 wait 读取点",
+        "anchor:shorter_wait 的时间线 wait 动作"
+      ],
+      "n3": [
+        "共享对象 meetup 的声明（跨演员引用同一对象）"
+      ],
+      "n1": [
+        "为共享对象 meetup 的等待演员 group 提供约定初始地点 'west' 的布置"
+      ],
+      "n10": [
+        "另一演员对共享对象 meetup 的改写点（跨演员影响）",
+        "anchor:shorter_wait 的转场 move 动作",
+        "if then 动作"
+      ],
+      "n11": [
+        "改写 meetup 的条件选择（路径可达性）"
+      ],
+      "n9": [
+        "条件表达式：使改写路径可达的选择",
+        "if 条件（实际求值的选择）"
+      ],
+      "n13": [
+        "anchor:shorter_wait 的计时约束 check transfer within 8"
+      ],
+      "n15": [
+        "anchor:shorter_wait 需要的 probe 声明"
+      ]
+    },
+    "cone_edges": [
+      {
+        "from": "n12",
+        "to": "n12",
+        "relation": "target_anchor"
+      },
+      {
+        "from": "n12",
+        "to": "n3",
+        "relation": "shared_token_ref"
+      },
+      {
+        "from": "n3",
+        "to": "n1",
+        "relation": "initial_base_place"
+      },
+      {
+        "from": "n12",
+        "to": "n10",
+        "relation": "shared_token_write"
+      },
+      {
+        "from": "n10",
+        "to": "n11",
+        "relation": "control_dependency"
+      },
+      {
+        "from": "n13",
+        "to": "n13",
+        "relation": "target_anchor"
+      },
+      {
+        "from": "n10",
+        "to": "n3",
+        "relation": "shared_token_ref"
+      },
+      {
+        "from": "n10",
+        "to": "n10",
+        "relation": "shared_token_write"
+      }
+    ],
+    "pruned_nodes": [
+      {
+        "id": "n2",
+        "kind": "assign",
+        "span": {
+          "start": 41,
+          "end": 72,
+          "line": 1,
+          "col": 42,
+          "end_line": 1,
+          "end_col": 72,
+          "location": "1:42"
+        },
+        "text": "assign staff, visitors to lobby",
+        "reason": "不在所选结论的依赖锥内，删除不改变目标结论"
+      },
+      {
+        "id": "n4",
+        "kind": "share_token",
+        "span": {
+          "start": 94,
+          "end": 111,
+          "line": 1,
+          "col": 95,
+          "end_line": 1,
+          "end_col": 111,
+          "location": "1:95"
+        },
+        "text": "share token audio",
+        "reason": "不在所选结论的依赖锥内，删除不改变目标结论"
+      },
+      {
+        "id": "n5",
+        "kind": "switch",
+        "span": {
+          "start": 113,
+          "end": 131,
+          "line": 1,
+          "col": 114,
+          "end_line": 1,
+          "end_col": 131,
+          "location": "1:114"
+        },
+        "text": "switch light lobby",
+        "reason": "不在所选结论的依赖锥内，删除不改变目标结论"
+      },
+      {
+        "id": "n8",
+        "kind": "if",
+        "span": {
+          "start": 133,
+          "end": 175,
+          "line": 1,
+          "col": 134,
+          "end_line": 1,
+          "end_col": 175,
+          "location": "1:134"
+        },
+        "text": "if staff.night then play announcement hall",
+        "reason": "不在所选结论的依赖锥内，删除不改变目标结论"
+      }
+    ],
+    "pruned_fields": [
+      {
+        "run_id": "b_old",
+        "field": "ops",
+        "removed_value": [
+          "light-on",
+          "announce",
+          "irrelevant-light",
+          "move",
+          "wait",
+          "check"
+        ],
+        "reason": "原始设备操作流不属于源码 probe 列明的观测面；其中与所选结论无关的操作 ['light-on', 'announce', 'irrelevant-light'] 不进入缩减重放，完整原始流仍保存在 original/scenario.json 字节副本中",
+        "unrelated_ops": [
+          "light-on",
+          "announce",
+          "irrelevant-light"
+        ]
+      },
+      {
+        "run_id": "b_rev",
+        "field": "ops",
+        "removed_value": [
+          "light-on",
+          "announce",
+          "move",
+          "wait",
+          "check"
+        ],
+        "reason": "原始设备操作流不属于源码 probe 列明的观测面；其中与所选结论无关的操作 ['light-on', 'announce'] 不进入缩减重放，完整原始流仍保存在 original/scenario.json 字节副本中",
+        "unrelated_ops": [
+          "light-on",
+          "announce"
+        ]
+      }
+    ],
+    "retained_node_ids_all": [
+      "n1",
+      "n3",
+      "n11",
+      "n9",
+      "n10",
+      "n12",
+      "n13",
+      "n15"
+    ],
+    "reduced_scene_sha256": "888ef997f2959da9551c35f635a79bee3b2d8b728d0e4e894ff65c91bbfeebb6"
+  },
+  "analysis": {
+    "tool": {
+      "name": "scenelang",
+      "version": "1.0.0"
+    },
+    "fingerprints": {
+      "source.txt": "02d48ed08506afd521dda1942bba7487b65b0b385c1a46d4c7e73c3c272fc40f",
+      "scenario.json": "4421899a3ac682a29801de51b43608e3d79aaf76a9d60604b3392a9bcfdae3e0"
+    },
+    "targets": [
+      "missed_meetup",
+      "shorter_wait"
+    ],
+    "run_ids": [
+      "b_old",
+      "b_rev"
+    ],
+    "replays": {
+      "b_old": {
+        "run_id": "b_old",
+        "ordering": {
+          "status": "confirmed",
+          "basis": "按 times 时间戳升序确认动作先后",
+          "events": [
+            {
+              "seq": 0,
+              "op": "move",
+              "t": 3,
+              "raw": [
+                "move",
+                3
+              ]
+            },
+            {
+              "seq": 1,
+              "op": "wait",
+              "t": 5,
+              "raw": [
+                "wait",
+                5
+              ]
+            }
+          ],
+          "worlds": []
+        },
+        "traces": [
+          {
+            "pkg_fingerprints": {
+              "source.txt": "02d48ed08506afd521dda1942bba7487b65b0b385c1a46d4c7e73c3c272fc40f",
+              "scenario.json": "4421899a3ac682a29801de51b43608e3d79aaf76a9d60604b3392a9bcfdae3e0"
+            },
+            "run_id": "b_old",
+            "world_id": "confirmed",
+            "ordering_status": "confirmed",
+            "ordering_basis": "按 times 时间戳升序确认动作先后",
+            "path_node_ids": [
+              "n1",
+              "n2",
+              "n3",
+              "n4",
+              "n9",
+              "n11",
+              "n10",
+              "n12",
+              "n5",
+              "n7",
+              "n13"
+            ],
+            "events": [
+              {
+                "seq": 1,
+                "kind": "setup_assign",
+                "node_id": "n1",
+                "node_kind": "assign",
+                "span": {
+                  "start": 13,
+                  "end": 39,
+                  "line": 1,
+                  "col": 14,
+                  "end_line": 1,
+                  "end_col": 39,
+                  "location": "1:14"
+                },
+                "text": "assign lead, group to west",
+                "actor": null,
+                "detail": {
+                  "targets": [
+                    "lead",
+                    "group"
+                  ],
+                  "value": "west",
+                  "refs": [
+                    {
+                      "ref": "lead.place",
+                      "kind": "actor_state",
+                      "origin": "source.txt#1:14",
+                      "value": "west"
+                    },
+                    {
+                      "ref": "group.place",
+                      "kind": "actor_state",
+                      "origin": "source.txt#1:14",
+                      "value": "west"
+                    }
+                  ]
+                },
+                "refs": []
+              },
+              {
+                "seq": 2,
+                "kind": "setup_assign",
+                "node_id": "n2",
+                "node_kind": "assign",
+                "span": {
+                  "start": 41,
+                  "end": 72,
+                  "line": 1,
+                  "col": 42,
+                  "end_line": 1,
+                  "end_col": 72,
+                  "location": "1:42"
+                },
+                "text": "assign staff, visitors to lobby",
+                "actor": null,
+                "detail": {
+                  "targets": [
+                    "staff",
+                    "visitors"
+                  ],
+                  "value": "lobby",
+                  "refs": [
+                    {
+                      "ref": "staff.place",
+                      "kind": "actor_state",
+                      "origin": "source.txt#1:42",
+                      "value": "lobby"
+                    },
+                    {
+                      "ref": "visitors.place",
+                      "kind": "actor_state",
+                      "origin": "source.txt#1:42",
+                      "value": "lobby"
+                    }
+                  ]
+                },
+                "refs": []
+              },
+              {
+                "seq": 3,
+                "kind": "share_token",
+                "node_id": "n3",
+                "node_kind": "share_token",
+                "span": {
+                  "start": 74,
+                  "end": 92,
+                  "line": 1,
+                  "col": 75,
+                  "end_line": 1,
+                  "end_col": 92,
+                  "location": "1:75"
+                },
+                "text": "share token meetup",
+                "actor": null,
+                "detail": {
+                  "token": "meetup",
+                  "initial": "west",
+                  "initial_source": "assign_wait_actor:group"
+                },
+                "refs": []
+              },
+              {
+                "seq": 4,
+                "kind": "share_token",
+                "node_id": "n4",
+                "node_kind": "share_token",
+                "span": {
+                  "start": 94,
+                  "end": 111,
+                  "line": 1,
+                  "col": 95,
+                  "end_line": 1,
+                  "end_col": 111,
+                  "location": "1:95"
+                },
+                "text": "share token audio",
+                "actor": null,
+                "detail": {
+                  "token": "audio",
+                  "initial": "lobby",
+                  "initial_source": "assign_last_base_place"
+                },
+                "refs": []
+              },
+              {
+                "seq": 5,
+                "kind": "condition_eval",
+                "node_id": "n9",
+                "node_kind": "ref",
+                "span": {
+                  "start": 180,
+                  "end": 192,
+                  "line": 1,
+                  "col": 181,
+                  "end_line": 1,
+                  "end_col": 192,
+                  "location": "1:181"
+                },
+                "text": "lead.crosses",
+                "actor": null,
+                "detail": {
+                  "condition": "lead.crosses",
+                  "value": true,
+                  "taken": true,
+                  "refs": [
+                    {
+                      "ref": "lead.crosses",
+                      "kind": "input_field",
+                      "origin": "/runs/0/lead/crosses",
+                      "value": true,
+                      "span": {
+                        "start": 180,
+                        "end": 192,
+                        "line": 1,
+                        "col": 181,
+                        "end_line": 1,
+                        "end_col": 192,
+                        "location": "1:181"
+                      },
+                      "model_validated": true
+                    }
+                  ]
+                },
+                "refs": []
+              },
+              {
+                "seq": 6,
+                "kind": "branch",
+                "node_id": "n11",
+                "node_kind": "if",
+                "span": {
+                  "start": 177,
+                  "end": 214,
+                  "line": 1,
+                  "col": 178,
+                  "end_line": 1,
+                  "end_col": 214,
+                  "location": "1:178"
+                },
+                "text": "if lead.crosses then move meetup east",
+                "actor": null,
+                "detail": {
+                  "taken": true,
+                  "condition_value": true,
+                  "then_node_id": "n10",
+                  "at_time": 3
+                },
+                "refs": []
+              },
+              {
+                "seq": 7,
+                "kind": "action_move",
+                "node_id": "n10",
+                "node_kind": "move",
+                "span": {
+                  "start": 198,
+                  "end": 214,
+                  "line": 1,
+                  "col": 199,
+                  "end_line": 1,
+                  "end_col": 214,
+                  "location": "1:199"
+                },
+                "text": "move meetup east",
+                "actor": null,
+                "detail": {
+                  "token": "meetup",
+                  "actor": "lead",
+                  "at_time": 3,
+                  "timeline_seq": 0,
+                  "before": "west",
+                  "after": "east",
+                  "version": 1,
+                  "caused_by_condition": true,
+                  "refs": [
+                    {
+                      "ref": "meetup",
+                      "kind": "shared_token_write",
+                      "origin": "source.txt#1:199",
+                      "value": "east",
+                      "version": 1,
+                      "writer_actor": "lead"
+                    },
+                    {
+                      "ref": "times[0]",
+                      "kind": "simulator_timeline",
+                      "origin": "scenario.json#/runs/0/times/0",
+                      "value": [
+                        "move",
+                        3
+                      ]
+                    }
+                  ]
+                },
+                "refs": []
+              },
+              {
+                "seq": 8,
+                "kind": "wait_bind",
+                "node_id": "n12",
+                "node_kind": "wait",
+                "span": {
+                  "start": 216,
+                  "end": 236,
+                  "line": 1,
+                  "col": 217,
+                  "end_line": 1,
+                  "end_col": 236,
+                  "location": "1:217"
+                },
+                "text": "wait group at meetup",
+                "actor": null,
+                "detail": {
+                  "actor": "group",
+                  "token": "meetup",
+                  "at_time": 5,
+                  "timeline_seq": 1,
+                  "bound_place": "east",
+                  "read_version": 1,
+                  "read_version_writer": "lead",
+                  "read_version_node": "n10",
+                  "refs": [
+                    {
+                      "ref": "meetup",
+                      "kind": "shared_token_read",
+                      "origin": "source.txt#1:217",
+                      "value": "east",
+                      "version": 1
+                    }
+                  ]
+                },
+                "refs": []
+              },
+              {
+                "seq": 9,
+                "kind": "node_not_observed",
+                "node_id": "n5",
+                "node_kind": "switch",
+                "span": {
+                  "start": 113,
+                  "end": 131,
+                  "line": 1,
+                  "col": 114,
+                  "end_line": 1,
+                  "end_col": 131,
+                  "location": "1:114"
+                },
+                "text": "switch light lobby",
+                "actor": null,
+                "detail": {
+                  "op": "switch",
+                  "note": "该动作未出现在本运行的设备时间线中，不在实际路径上"
+                },
+                "refs": []
+              },
+              {
+                "seq": 10,
+                "kind": "node_not_observed",
+                "node_id": "n7",
+                "node_kind": "play",
+                "span": {
+                  "start": 153,
+                  "end": 175,
+                  "line": 1,
+                  "col": 154,
+                  "end_line": 1,
+                  "end_col": 175,
+                  "location": "1:154"
+                },
+                "text": "play announcement hall",
+                "actor": null,
+                "detail": {
+                  "op": "play",
+                  "note": "该动作未出现在本运行的设备时间线中，不在实际路径上"
+                },
+                "refs": []
+              },
+              {
+                "seq": 11,
+                "kind": "check",
+                "node_id": "n13",
+                "node_kind": "check",
+                "span": {
+                  "start": 238,
+                  "end": 261,
+                  "line": 1,
+                  "col": 239,
+                  "end_line": 1,
+                  "end_col": 261,
+                  "location": "1:239"
+                },
+                "text": "check transfer within 8",
+                "actor": null,
+                "detail": {
+                  "node_id": "n13",
+                  "metric": "transfer",
+                  "value": 5,
+                  "op": "le",
+                  "bound": 8.0,
+                  "passed": true,
+                  "span": {
+                    "start": 238,
+                    "end": 261,
+                    "line": 1,
+                    "col": 239,
+                    "end_line": 1,
+                    "end_col": 261,
+                    "location": "1:239"
+                  }
+                },
+                "refs": []
+              }
+            ],
+            "branch_decisions": [
+              {
+                "if_node_id": "n11",
+                "condition_node_id": "n9",
+                "condition_text": "lead.crosses",
+                "value": true,
+                "taken": true,
+                "span": {
+                  "start": 177,
+                  "end": 214,
+                  "line": 1,
+                  "col": 178,
+                  "end_line": 1,
+                  "end_col": 214,
+                  "location": "1:178"
+                },
+                "refs": [
+                  {
+                    "ref": "lead.crosses",
+                    "kind": "input_field",
+                    "origin": "/runs/0/lead/crosses",
+                    "value": true,
+                    "span": {
+                      "start": 180,
+                      "end": 192,
+                      "line": 1,
+                      "col": 181,
+                      "end_line": 1,
+                      "end_col": 192,
+                      "location": "1:181"
+                    },
+                    "model_validated": true
+                  }
+                ],
+                "run_id": "b_old",
+                "world_id": "confirmed"
+              }
+            ],
+            "token_objects": [
+              {
+                "name": "meetup",
+                "declared_node_id": "n3",
+                "initial_value": "west",
+                "initial_source": "assign_wait_actor:group",
+                "versions": [
+                  {
+                    "version": 0,
+                    "value": "west",
+                    "kind": "initial",
+                    "node_id": "n3",
+                    "at_time": null,
+                    "writer_actor": "setup",
+                    "condition_node_id": null,
+                    "source_span": {
+                      "start": 74,
+                      "end": 92,
+                      "line": 1,
+                      "col": 75,
+                      "end_line": 1,
+                      "end_col": 92,
+                      "location": "1:75"
+                    }
+                  },
+                  {
+                    "version": 1,
+                    "value": "east",
+                    "kind": "rewrite",
+                    "node_id": "n10",
+                    "at_time": 3,
+                    "writer_actor": "lead",
+                    "condition_node_id": "n11",
+                    "timeline_seq": 0,
+                    "source_span": {
+                      "start": 198,
+                      "end": 214,
+                      "line": 1,
+                      "col": 199,
+                      "end_line": 1,
+                      "end_col": 214,
+                      "location": "1:199"
+                    }
+                  }
+                ],
+                "read_events": [
+                  {
+                    "event_seq": 9,
+                    "node_id": "n12",
+                    "at_time": 5,
+                    "version": 1,
+                    "bound_place": "east"
+                  }
+                ]
+              },
+              {
+                "name": "audio",
+                "declared_node_id": "n4",
+                "initial_value": "lobby",
+                "initial_source": "assign_last_base_place",
+                "versions": [
+                  {
+                    "version": 0,
+                    "value": "lobby",
+                    "kind": "initial",
+                    "node_id": "n4",
+                    "at_time": null,
+                    "writer_actor": "setup",
+                    "condition_node_id": null,
+                    "source_span": {
+                      "start": 94,
+                      "end": 111,
+                      "line": 1,
+                      "col": 95,
+                      "end_line": 1,
+                      "end_col": 111,
+                      "location": "1:95"
+                    }
+                  }
+                ],
+                "read_events": []
+              }
+            ],
+            "constraint_findings": [],
+            "observations": [
+              {
+                "seq": 1,
+                "channel": "timeline",
+                "target": "runs[0].times",
+                "allowed": true,
+                "detail": {
+                  "events": [
+                    {
+                      "seq": 0,
+                      "op": "move",
+                      "t": 3,
+                      "raw": [
+                        "move",
+                        3
+                      ]
+                    },
+                    {
+                      "seq": 1,
+                      "op": "wait",
+                      "t": 5,
+                      "raw": [
+                        "wait",
+                        5
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "seq": 2,
+                "channel": "input",
+                "target": "lead.crosses",
+                "allowed": true,
+                "detail": {
+                  "value": true,
+                  "origin": "/runs/0/lead/crosses"
+                }
+              },
+              {
+                "seq": 3,
+                "channel": "probe:transfer",
+                "target": "transfer",
+                "allowed": true,
+                "detail": {
+                  "value": 5
+                }
+              },
+              {
+                "seq": 4,
+                "channel": "probe:transfer",
+                "target": "transfer",
+                "allowed": true,
+                "detail": {
+                  "value": 5
+                }
+              },
+              {
+                "seq": 5,
+                "channel": "probe:wait_time",
+                "target": "wait_time",
+                "allowed": true,
+                "detail": {
+                  "value": 5
+                }
+              },
+              {
+                "seq": 6,
+                "channel": "probe:ambient",
+                "target": "ambient",
+                "allowed": true,
+                "detail": {
+                  "value": null
+                }
+              },
+              {
+                "seq": 7,
+                "channel": "token_receipt",
+                "target": "meetup",
+                "allowed": true,
+                "detail": {
+                  "value": "east",
+                  "origin": "/runs/0/meetup"
+                }
+              },
+              {
+                "seq": 8,
+                "channel": "token_receipt",
+                "target": "audio",
+                "allowed": false,
+                "detail": {
+                  "reason": "运行记录未提供该共享对象回执"
+                }
+              }
+            ],
+            "probes": {
+              "transfer": 5,
+              "wait_time": 5,
+              "ambient": null
+            },
+            "checks": [
+              {
+                "node_id": "n13",
+                "metric": "transfer",
+                "value": 5,
+                "op": "le",
+                "bound": 8.0,
+                "passed": true,
+                "span": {
+                  "start": 238,
+                  "end": 261,
+                  "line": 1,
+                  "col": 239,
+                  "end_line": 1,
+                  "end_col": 261,
+                  "location": "1:239"
+                }
+              }
+            ],
+            "nodes": [
+              {
+                "id": "scene14",
+                "kind": "scene",
+                "span": {
+                  "start": 0,
+                  "end": 263,
+                  "line": 1,
+                  "col": 1,
+                  "end_line": 1,
+                  "end_col": 263,
+                  "location": "1:1"
+                },
+                "text": "scene gala { assign lead, group to west; assign staff, visitors to lobby; share token meetup; share token audio; switch light lobby; if staff.night then play announcement hall; if lead.crosses then move meetup east; wait group at meetup; check transfer within 8 }",
+                "name": "gala",
+                "source_name": "source.txt"
+              },
+              {
+                "id": "n1",
+                "kind": "assign",
+                "span": {
+                  "start": 13,
+                  "end": 39,
+                  "line": 1,
+                  "col": 14,
+                  "end_line": 1,
+                  "end_col": 39,
+                  "location": "1:14"
+                },
+                "text": "assign lead, group to west",
+                "targets": [
+                  "lead",
+                  "group"
+                ],
+                "value": "west",
+                "value_raw": "west"
+              },
+              {
+                "id": "n2",
+                "kind": "assign",
+                "span": {
+                  "start": 41,
+                  "end": 72,
+                  "line": 1,
+                  "col": 42,
+                  "end_line": 1,
+                  "end_col": 72,
+                  "location": "1:42"
+                },
+                "text": "assign staff, visitors to lobby",
+                "targets": [
+                  "staff",
+                  "visitors"
+                ],
+                "value": "lobby",
+                "value_raw": "lobby"
+              },
+              {
+                "id": "n3",
+                "kind": "share_token",
+                "span": {
+                  "start": 74,
+                  "end": 92,
+                  "line": 1,
+                  "col": 75,
+                  "end_line": 1,
+                  "end_col": 92,
+                  "location": "1:75"
+                },
+                "text": "share token meetup",
+                "name": "meetup",
+                "initial": null,
+                "initial_raw": null
+              },
+              {
+                "id": "n4",
+                "kind": "share_token",
+                "span": {
+                  "start": 94,
+                  "end": 111,
+                  "line": 1,
+                  "col": 95,
+                  "end_line": 1,
+                  "end_col": 111,
+                  "location": "1:95"
+                },
+                "text": "share token audio",
+                "name": "audio",
+                "initial": null,
+                "initial_raw": null
+              },
+              {
+                "id": "n5",
+                "kind": "switch",
+                "span": {
+                  "start": 113,
+                  "end": 131,
+                  "line": 1,
+                  "col": 114,
+                  "end_line": 1,
+                  "end_col": 131,
+                  "location": "1:114"
+                },
+                "text": "switch light lobby",
+                "object": "light",
+                "value": "lobby",
+                "value_raw": "lobby"
+              },
+              {
+                "id": "n8",
+                "kind": "if",
+                "span": {
+                  "start": 133,
+                  "end": 175,
+                  "line": 1,
+                  "col": 134,
+                  "end_line": 1,
+                  "end_col": 175,
+                  "location": "1:134"
+                },
+                "text": "if staff.night then play announcement hall",
+                "condition": {
+                  "id": "n6",
+                  "kind": "ref",
+                  "span": {
+                    "start": 136,
+                    "end": 147,
+                    "line": 1,
+                    "col": 137,
+                    "end_line": 1,
+                    "end_col": 147,
+                    "location": "1:137"
+                  },
+                  "text": "staff.night",
+                  "ref": "staff.night"
+                },
+                "then": {
+                  "id": "n7",
+                  "kind": "play",
+                  "span": {
+                    "start": 153,
+                    "end": 175,
+                    "line": 1,
+                    "col": 154,
+                    "end_line": 1,
+                    "end_col": 175,
+                    "location": "1:154"
+                  },
+                  "text": "play announcement hall",
+                  "object": "announcement",
+                  "value": "hall",
+                  "value_raw": "hall"
+                },
+                "else": null
+              },
+              {
+                "id": "n6",
+                "kind": "ref",
+                "span": {
+                  "start": 136,
+                  "end": 147,
+                  "line": 1,
+                  "col": 137,
+                  "end_line": 1,
+                  "end_col": 147,
+                  "location": "1:137"
+                },
+                "text": "staff.night",
+                "ref": "staff.night"
+              },
+              {
+                "id": "n7",
+                "kind": "play",
+                "span": {
+                  "start": 153,
+                  "end": 175,
+                  "line": 1,
+                  "col": 154,
+                  "end_line": 1,
+                  "end_col": 175,
+                  "location": "1:154"
+                },
+                "text": "play announcement hall",
+                "object": "announcement",
+                "value": "hall",
+                "value_raw": "hall"
+              },
+              {
+                "id": "n11",
+                "kind": "if",
+                "span": {
+                  "start": 177,
+                  "end": 214,
+                  "line": 1,
+                  "col": 178,
+                  "end_line": 1,
+                  "end_col": 214,
+                  "location": "1:178"
+                },
+                "text": "if lead.crosses then move meetup east",
+                "condition": {
+                  "id": "n9",
+                  "kind": "ref",
+                  "span": {
+                    "start": 180,
+                    "end": 192,
+                    "line": 1,
+                    "col": 181,
+                    "end_line": 1,
+                    "end_col": 192,
+                    "location": "1:181"
+                  },
+                  "text": "lead.crosses",
+                  "ref": "lead.crosses"
+                },
+                "then": {
+                  "id": "n10",
+                  "kind": "move",
+                  "span": {
+                    "start": 198,
+                    "end": 214,
+                    "line": 1,
+                    "col": 199,
+                    "end_line": 1,
+                    "end_col": 214,
+                    "location": "1:199"
+                  },
+                  "text": "move meetup east",
+                  "token": "meetup",
+                  "value": "east",
+                  "value_raw": "east"
+                },
+                "else": null
+              },
+              {
+                "id": "n9",
+                "kind": "ref",
+                "span": {
+                  "start": 180,
+                  "end": 192,
+                  "line": 1,
+                  "col": 181,
+                  "end_line": 1,
+                  "end_col": 192,
+                  "location": "1:181"
+                },
+                "text": "lead.crosses",
+                "ref": "lead.crosses"
+              },
+              {
+                "id": "n10",
+                "kind": "move",
+                "span": {
+                  "start": 198,
+                  "end": 214,
+                  "line": 1,
+                  "col": 199,
+                  "end_line": 1,
+                  "end_col": 214,
+                  "location": "1:199"
+                },
+                "text": "move meetup east",
+                "token": "meetup",
+                "value": "east",
+                "value_raw": "east"
+              },
+              {
+                "id": "n12",
+                "kind": "wait",
+                "span": {
+                  "start": 216,
+                  "end": 236,
+                  "line": 1,
+                  "col": 217,
+                  "end_line": 1,
+                  "end_col": 236,
+                  "location": "1:217"
+                },
+                "text": "wait group at meetup",
+                "actor": "group",
+                "token": "meetup"
+              },
+              {
+                "id": "n13",
+                "kind": "check",
+                "span": {
+                  "start": 238,
+                  "end": 261,
+                  "line": 1,
+                  "col": 239,
+                  "end_line": 1,
+                  "end_col": 261,
+                  "location": "1:239"
+                },
+                "text": "check transfer within 8",
+                "metric": "transfer",
+                "bound": 8.0,
+                "op": "le"
+              },
+              {
+                "id": "n15",
+                "kind": "probe_decl",
+                "span": {
+                  "start": 264,
+                  "end": 298,
+                  "line": 2,
+                  "col": 1,
+                  "end_line": 2,
+                  "end_col": 34,
+                  "location": "2:1"
+                },
+                "text": "probe transfer, wait_time, ambient",
+                "names": [
+                  "transfer",
+                  "wait_time",
+                  "ambient"
+                ]
+              }
+            ],
+            "receipt_corroboration": [
+              {
+                "token": "meetup",
+                "receipt_value": "east",
+                "replay_value": "east",
+                "match": true,
+                "origin": "scenario.json#/runs/0/meetup"
+              }
+            ]
+          }
+        ]
+      },
+      "b_rev": {
+        "run_id": "b_rev",
+        "ordering": {
+          "status": "confirmed",
+          "basis": "按 times 时间戳升序确认动作先后",
+          "events": [
+            {
+              "seq": 0,
+              "op": "move",
+              "t": 2,
+              "raw": [
+                "move",
+                2
+              ]
+            },
+            {
+              "seq": 1,
+              "op": "wait",
+              "t": 4,
+              "raw": [
+                "wait",
+                4
+              ]
+            }
+          ],
+          "worlds": []
+        },
+        "traces": [
+          {
+            "pkg_fingerprints": {
+              "source.txt": "02d48ed08506afd521dda1942bba7487b65b0b385c1a46d4c7e73c3c272fc40f",
+              "scenario.json": "4421899a3ac682a29801de51b43608e3d79aaf76a9d60604b3392a9bcfdae3e0"
+            },
+            "run_id": "b_rev",
+            "world_id": "confirmed",
+            "ordering_status": "confirmed",
+            "ordering_basis": "按 times 时间戳升序确认动作先后",
+            "path_node_ids": [
+              "n1",
+              "n2",
+              "n3",
+              "n4",
+              "n9",
+              "n11",
+              "n10",
+              "n12",
+              "n5",
+              "n7",
+              "n13"
+            ],
+            "events": [
+              {
+                "seq": 1,
+                "kind": "setup_assign",
+                "node_id": "n1",
+                "node_kind": "assign",
+                "span": {
+                  "start": 13,
+                  "end": 39,
+                  "line": 1,
+                  "col": 14,
+                  "end_line": 1,
+                  "end_col": 39,
+                  "location": "1:14"
+                },
+                "text": "assign lead, group to west",
+                "actor": null,
+                "detail": {
+                  "targets": [
+                    "lead",
+                    "group"
+                  ],
+                  "value": "west",
+                  "refs": [
+                    {
+                      "ref": "lead.place",
+                      "kind": "actor_state",
+                      "origin": "source.txt#1:14",
+                      "value": "west"
+                    },
+                    {
+                      "ref": "group.place",
+                      "kind": "actor_state",
+                      "origin": "source.txt#1:14",
+                      "value": "west"
+                    }
+                  ]
+                },
+                "refs": []
+              },
+              {
+                "seq": 2,
+                "kind": "setup_assign",
+                "node_id": "n2",
+                "node_kind": "assign",
+                "span": {
+                  "start": 41,
+                  "end": 72,
+                  "line": 1,
+                  "col": 42,
+                  "end_line": 1,
+                  "end_col": 72,
+                  "location": "1:42"
+                },
+                "text": "assign staff, visitors to lobby",
+                "actor": null,
+                "detail": {
+                  "targets": [
+                    "staff",
+                    "visitors"
+                  ],
+                  "value": "lobby",
+                  "refs": [
+                    {
+                      "ref": "staff.place",
+                      "kind": "actor_state",
+                      "origin": "source.txt#1:42",
+                      "value": "lobby"
+                    },
+                    {
+                      "ref": "visitors.place",
+                      "kind": "actor_state",
+                      "origin": "source.txt#1:42",
+                      "value": "lobby"
+                    }
+                  ]
+                },
+                "refs": []
+              },
+              {
+                "seq": 3,
+                "kind": "share_token",
+                "node_id": "n3",
+                "node_kind": "share_token",
+                "span": {
+                  "start": 74,
+                  "end": 92,
+                  "line": 1,
+                  "col": 75,
+                  "end_line": 1,
+                  "end_col": 92,
+                  "location": "1:75"
+                },
+                "text": "share token meetup",
+                "actor": null,
+                "detail": {
+                  "token": "meetup",
+                  "initial": "west",
+                  "initial_source": "assign_wait_actor:group"
+                },
+                "refs": []
+              },
+              {
+                "seq": 4,
+                "kind": "share_token",
+                "node_id": "n4",
+                "node_kind": "share_token",
+                "span": {
+                  "start": 94,
+                  "end": 111,
+                  "line": 1,
+                  "col": 95,
+                  "end_line": 1,
+                  "end_col": 111,
+                  "location": "1:95"
+                },
+                "text": "share token audio",
+                "actor": null,
+                "detail": {
+                  "token": "audio",
+                  "initial": "lobby",
+                  "initial_source": "assign_last_base_place"
+                },
+                "refs": []
+              },
+              {
+                "seq": 5,
+                "kind": "condition_eval",
+                "node_id": "n9",
+                "node_kind": "ref",
+                "span": {
+                  "start": 180,
+                  "end": 192,
+                  "line": 1,
+                  "col": 181,
+                  "end_line": 1,
+                  "end_col": 192,
+                  "location": "1:181"
+                },
+                "text": "lead.crosses",
+                "actor": null,
+                "detail": {
+                  "condition": "lead.crosses",
+                  "value": true,
+                  "taken": true,
+                  "refs": [
+                    {
+                      "ref": "lead.crosses",
+                      "kind": "input_field",
+                      "origin": "/runs/1/lead/crosses",
+                      "value": true,
+                      "span": {
+                        "start": 180,
+                        "end": 192,
+                        "line": 1,
+                        "col": 181,
+                        "end_line": 1,
+                        "end_col": 192,
+                        "location": "1:181"
+                      },
+                      "model_validated": true
+                    }
+                  ]
+                },
+                "refs": []
+              },
+              {
+                "seq": 6,
+                "kind": "branch",
+                "node_id": "n11",
+                "node_kind": "if",
+                "span": {
+                  "start": 177,
+                  "end": 214,
+                  "line": 1,
+                  "col": 178,
+                  "end_line": 1,
+                  "end_col": 214,
+                  "location": "1:178"
+                },
+                "text": "if lead.crosses then move meetup east",
+                "actor": null,
+                "detail": {
+                  "taken": true,
+                  "condition_value": true,
+                  "then_node_id": "n10",
+                  "at_time": 2
+                },
+                "refs": []
+              },
+              {
+                "seq": 7,
+                "kind": "action_move",
+                "node_id": "n10",
+                "node_kind": "move",
+                "span": {
+                  "start": 198,
+                  "end": 214,
+                  "line": 1,
+                  "col": 199,
+                  "end_line": 1,
+                  "end_col": 214,
+                  "location": "1:199"
+                },
+                "text": "move meetup east",
+                "actor": null,
+                "detail": {
+                  "token": "meetup",
+                  "actor": "lead",
+                  "at_time": 2,
+                  "timeline_seq": 0,
+                  "before": "west",
+                  "after": "east",
+                  "version": 1,
+                  "caused_by_condition": true,
+                  "refs": [
+                    {
+                      "ref": "meetup",
+                      "kind": "shared_token_write",
+                      "origin": "source.txt#1:199",
+                      "value": "east",
+                      "version": 1,
+                      "writer_actor": "lead"
+                    },
+                    {
+                      "ref": "times[0]",
+                      "kind": "simulator_timeline",
+                      "origin": "scenario.json#/runs/1/times/0",
+                      "value": [
+                        "move",
+                        2
+                      ]
+                    }
+                  ]
+                },
+                "refs": []
+              },
+              {
+                "seq": 8,
+                "kind": "wait_bind",
+                "node_id": "n12",
+                "node_kind": "wait",
+                "span": {
+                  "start": 216,
+                  "end": 236,
+                  "line": 1,
+                  "col": 217,
+                  "end_line": 1,
+                  "end_col": 236,
+                  "location": "1:217"
+                },
+                "text": "wait group at meetup",
+                "actor": null,
+                "detail": {
+                  "actor": "group",
+                  "token": "meetup",
+                  "at_time": 4,
+                  "timeline_seq": 1,
+                  "bound_place": "east",
+                  "read_version": 1,
+                  "read_version_writer": "lead",
+                  "read_version_node": "n10",
+                  "refs": [
+                    {
+                      "ref": "meetup",
+                      "kind": "shared_token_read",
+                      "origin": "source.txt#1:217",
+                      "value": "east",
+                      "version": 1
+                    }
+                  ]
+                },
+                "refs": []
+              },
+              {
+                "seq": 9,
+                "kind": "node_not_observed",
+                "node_id": "n5",
+                "node_kind": "switch",
+                "span": {
+                  "start": 113,
+                  "end": 131,
+                  "line": 1,
+                  "col": 114,
+                  "end_line": 1,
+                  "end_col": 131,
+                  "location": "1:114"
+                },
+                "text": "switch light lobby",
+                "actor": null,
+                "detail": {
+                  "op": "switch",
+                  "note": "该动作未出现在本运行的设备时间线中，不在实际路径上"
+                },
+                "refs": []
+              },
+              {
+                "seq": 10,
+                "kind": "node_not_observed",
+                "node_id": "n7",
+                "node_kind": "play",
+                "span": {
+                  "start": 153,
+                  "end": 175,
+                  "line": 1,
+                  "col": 154,
+                  "end_line": 1,
+                  "end_col": 175,
+                  "location": "1:154"
+                },
+                "text": "play announcement hall",
+                "actor": null,
+                "detail": {
+                  "op": "play",
+                  "note": "该动作未出现在本运行的设备时间线中，不在实际路径上"
+                },
+                "refs": []
+              },
+              {
+                "seq": 11,
+                "kind": "check",
+                "node_id": "n13",
+                "node_kind": "check",
+                "span": {
+                  "start": 238,
+                  "end": 261,
+                  "line": 1,
+                  "col": 239,
+                  "end_line": 1,
+                  "end_col": 261,
+                  "location": "1:239"
+                },
+                "text": "check transfer within 8",
+                "actor": null,
+                "detail": {
+                  "node_id": "n13",
+                  "metric": "transfer",
+                  "value": 4,
+                  "op": "le",
+                  "bound": 8.0,
+                  "passed": true,
+                  "span": {
+                    "start": 238,
+                    "end": 261,
+                    "line": 1,
+                    "col": 239,
+                    "end_line": 1,
+                    "end_col": 261,
+                    "location": "1:239"
+                  }
+                },
+                "refs": []
+              }
+            ],
+            "branch_decisions": [
+              {
+                "if_node_id": "n11",
+                "condition_node_id": "n9",
+                "condition_text": "lead.crosses",
+                "value": true,
+                "taken": true,
+                "span": {
+                  "start": 177,
+                  "end": 214,
+                  "line": 1,
+                  "col": 178,
+                  "end_line": 1,
+                  "end_col": 214,
+                  "location": "1:178"
+                },
+                "refs": [
+                  {
+                    "ref": "lead.crosses",
+                    "kind": "input_field",
+                    "origin": "/runs/1/lead/crosses",
+                    "value": true,
+                    "span": {
+                      "start": 180,
+                      "end": 192,
+                      "line": 1,
+                      "col": 181,
+                      "end_line": 1,
+                      "end_col": 192,
+                      "location": "1:181"
+                    },
+                    "model_validated": true
+                  }
+                ],
+                "run_id": "b_rev",
+                "world_id": "confirmed"
+              }
+            ],
+            "token_objects": [
+              {
+                "name": "meetup",
+                "declared_node_id": "n3",
+                "initial_value": "west",
+                "initial_source": "assign_wait_actor:group",
+                "versions": [
+                  {
+                    "version": 0,
+                    "value": "west",
+                    "kind": "initial",
+                    "node_id": "n3",
+                    "at_time": null,
+                    "writer_actor": "setup",
+                    "condition_node_id": null,
+                    "source_span": {
+                      "start": 74,
+                      "end": 92,
+                      "line": 1,
+                      "col": 75,
+                      "end_line": 1,
+                      "end_col": 92,
+                      "location": "1:75"
+                    }
+                  },
+                  {
+                    "version": 1,
+                    "value": "east",
+                    "kind": "rewrite",
+                    "node_id": "n10",
+                    "at_time": 2,
+                    "writer_actor": "lead",
+                    "condition_node_id": "n11",
+                    "timeline_seq": 0,
+                    "source_span": {
+                      "start": 198,
+                      "end": 214,
+                      "line": 1,
+                      "col": 199,
+                      "end_line": 1,
+                      "end_col": 214,
+                      "location": "1:199"
+                    }
+                  }
+                ],
+                "read_events": [
+                  {
+                    "event_seq": 9,
+                    "node_id": "n12",
+                    "at_time": 4,
+                    "version": 1,
+                    "bound_place": "east"
+                  }
+                ]
+              },
+              {
+                "name": "audio",
+                "declared_node_id": "n4",
+                "initial_value": "lobby",
+                "initial_source": "assign_last_base_place",
+                "versions": [
+                  {
+                    "version": 0,
+                    "value": "lobby",
+                    "kind": "initial",
+                    "node_id": "n4",
+                    "at_time": null,
+                    "writer_actor": "setup",
+                    "condition_node_id": null,
+                    "source_span": {
+                      "start": 94,
+                      "end": 111,
+                      "line": 1,
+                      "col": 95,
+                      "end_line": 1,
+                      "end_col": 111,
+                      "location": "1:95"
+                    }
+                  }
+                ],
+                "read_events": []
+              }
+            ],
+            "constraint_findings": [],
+            "observations": [
+              {
+                "seq": 1,
+                "channel": "timeline",
+                "target": "runs[1].times",
+                "allowed": true,
+                "detail": {
+                  "events": [
+                    {
+                      "seq": 0,
+                      "op": "move",
+                      "t": 2,
+                      "raw": [
+                        "move",
+                        2
+                      ]
+                    },
+                    {
+                      "seq": 1,
+                      "op": "wait",
+                      "t": 4,
+                      "raw": [
+                        "wait",
+                        4
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "seq": 2,
+                "channel": "input",
+                "target": "lead.crosses",
+                "allowed": true,
+                "detail": {
+                  "value": true,
+                  "origin": "/runs/1/lead/crosses"
+                }
+              },
+              {
+                "seq": 3,
+                "channel": "probe:transfer",
+                "target": "transfer",
+                "allowed": true,
+                "detail": {
+                  "value": 4
+                }
+              },
+              {
+                "seq": 4,
+                "channel": "probe:transfer",
+                "target": "transfer",
+                "allowed": true,
+                "detail": {
+                  "value": 4
+                }
+              },
+              {
+                "seq": 5,
+                "channel": "probe:wait_time",
+                "target": "wait_time",
+                "allowed": true,
+                "detail": {
+                  "value": 4
+                }
+              },
+              {
+                "seq": 6,
+                "channel": "probe:ambient",
+                "target": "ambient",
+                "allowed": true,
+                "detail": {
+                  "value": null
+                }
+              },
+              {
+                "seq": 7,
+                "channel": "token_receipt",
+                "target": "meetup",
+                "allowed": true,
+                "detail": {
+                  "value": "east",
+                  "origin": "/runs/1/meetup"
+                }
+              },
+              {
+                "seq": 8,
+                "channel": "token_receipt",
+                "target": "audio",
+                "allowed": false,
+                "detail": {
+                  "reason": "运行记录未提供该共享对象回执"
+                }
+              }
+            ],
+            "probes": {
+              "transfer": 4,
+              "wait_time": 4,
+              "ambient": null
+            },
+            "checks": [
+              {
+                "node_id": "n13",
+                "metric": "transfer",
+                "value": 4,
+                "op": "le",
+                "bound": 8.0,
+                "passed": true,
+                "span": {
+                  "start": 238,
+                  "end": 261,
+                  "line": 1,
+                  "col": 239,
+                  "end_line": 1,
+                  "end_col": 261,
+                  "location": "1:239"
+                }
+              }
+            ],
+            "nodes": [
+              {
+                "id": "scene14",
+                "kind": "scene",
+                "span": {
+                  "start": 0,
+                  "end": 263,
+                  "line": 1,
+                  "col": 1,
+                  "end_line": 1,
+                  "end_col": 263,
+                  "location": "1:1"
+                },
+                "text": "scene gala { assign lead, group to west; assign staff, visitors to lobby; share token meetup; share token audio; switch light lobby; if staff.night then play announcement hall; if lead.crosses then move meetup east; wait group at meetup; check transfer within 8 }",
+                "name": "gala",
+                "source_name": "source.txt"
+              },
+              {
+                "id": "n1",
+                "kind": "assign",
+                "span": {
+                  "start": 13,
+                  "end": 39,
+                  "line": 1,
+                  "col": 14,
+                  "end_line": 1,
+                  "end_col": 39,
+                  "location": "1:14"
+                },
+                "text": "assign lead, group to west",
+                "targets": [
+                  "lead",
+                  "group"
+                ],
+                "value": "west",
+                "value_raw": "west"
+              },
+              {
+                "id": "n2",
+                "kind": "assign",
+                "span": {
+                  "start": 41,
+                  "end": 72,
+                  "line": 1,
+                  "col": 42,
+                  "end_line": 1,
+                  "end_col": 72,
+                  "location": "1:42"
+                },
+                "text": "assign staff, visitors to lobby",
+                "targets": [
+                  "staff",
+                  "visitors"
+                ],
+                "value": "lobby",
+                "value_raw": "lobby"
+              },
+              {
+                "id": "n3",
+                "kind": "share_token",
+                "span": {
+                  "start": 74,
+                  "end": 92,
+                  "line": 1,
+                  "col": 75,
+                  "end_line": 1,
+                  "end_col": 92,
+                  "location": "1:75"
+                },
+                "text": "share token meetup",
+                "name": "meetup",
+                "initial": null,
+                "initial_raw": null
+              },
+              {
+                "id": "n4",
+                "kind": "share_token",
+                "span": {
+                  "start": 94,
+                  "end": 111,
+                  "line": 1,
+                  "col": 95,
+                  "end_line": 1,
+                  "end_col": 111,
+                  "location": "1:95"
+                },
+                "text": "share token audio",
+                "name": "audio",
+                "initial": null,
+                "initial_raw": null
+              },
+              {
+                "id": "n5",
+                "kind": "switch",
+                "span": {
+                  "start": 113,
+                  "end": 131,
+                  "line": 1,
+                  "col": 114,
+                  "end_line": 1,
+                  "end_col": 131,
+                  "location": "1:114"
+                },
+                "text": "switch light lobby",
+                "object": "light",
+                "value": "lobby",
+                "value_raw": "lobby"
+              },
+              {
+                "id": "n8",
+                "kind": "if",
+                "span": {
+                  "start": 133,
+                  "end": 175,
+                  "line": 1,
+                  "col": 134,
+                  "end_line": 1,
+                  "end_col": 175,
+                  "location": "1:134"
+                },
+                "text": "if staff.night then play announcement hall",
+                "condition": {
+                  "id": "n6",
+                  "kind": "ref",
+                  "span": {
+                    "start": 136,
+                    "end": 147,
+                    "line": 1,
+                    "col": 137,
+                    "end_line": 1,
+                    "end_col": 147,
+                    "location": "1:137"
+                  },
+                  "text": "staff.night",
+                  "ref": "staff.night"
+                },
+                "then": {
+                  "id": "n7",
+                  "kind": "play",
+                  "span": {
+                    "start": 153,
+                    "end": 175,
+                    "line": 1,
+                    "col": 154,
+                    "end_line": 1,
+                    "end_col": 175,
+                    "location": "1:154"
+                  },
+                  "text": "play announcement hall",
+                  "object": "announcement",
+                  "value": "hall",
+                  "value_raw": "hall"
+                },
+                "else": null
+              },
+              {
+                "id": "n6",
+                "kind": "ref",
+                "span": {
+                  "start": 136,
+                  "end": 147,
+                  "line": 1,
+                  "col": 137,
+                  "end_line": 1,
+                  "end_col": 147,
+                  "location": "1:137"
+                },
+                "text": "staff.night",
+                "ref": "staff.night"
+              },
+              {
+                "id": "n7",
+                "kind": "play",
+                "span": {
+                  "start": 153,
+                  "end": 175,
+                  "line": 1,
+                  "col": 154,
+                  "end_line": 1,
+                  "end_col": 175,
+                  "location": "1:154"
+                },
+                "text": "play announcement hall",
+                "object": "announcement",
+                "value": "hall",
+                "value_raw": "hall"
+              },
+              {
+                "id": "n11",
+                "kind": "if",
+                "span": {
+                  "start": 177,
+                  "end": 214,
+                  "line": 1,
+                  "col": 178,
+                  "end_line": 1,
+                  "end_col": 214,
+                  "location": "1:178"
+                },
+                "text": "if lead.crosses then move meetup east",
+                "condition": {
+                  "id": "n9",
+                  "kind": "ref",
+                  "span": {
+                    "start": 180,
+                    "end": 192,
+                    "line": 1,
+                    "col": 181,
+                    "end_line": 1,
+                    "end_col": 192,
+                    "location": "1:181"
+                  },
+                  "text": "lead.crosses",
+                  "ref": "lead.crosses"
+                },
+                "then": {
+                  "id": "n10",
+                  "kind": "move",
+                  "span": {
+                    "start": 198,
+                    "end": 214,
+                    "line": 1,
+                    "col": 199,
+                    "end_line": 1,
+                    "end_col": 214,
+                    "location": "1:199"
+                  },
+                  "text": "move meetup east",
+                  "token": "meetup",
+                  "value": "east",
+                  "value_raw": "east"
+                },
+                "else": null
+              },
+              {
+                "id": "n9",
+                "kind": "ref",
+                "span": {
+                  "start": 180,
+                  "end": 192,
+                  "line": 1,
+                  "col": 181,
+                  "end_line": 1,
+                  "end_col": 192,
+                  "location": "1:181"
+                },
+                "text": "lead.crosses",
+                "ref": "lead.crosses"
+              },
+              {
+                "id": "n10",
+                "kind": "move",
+                "span": {
+                  "start": 198,
+                  "end": 214,
+                  "line": 1,
+                  "col": 199,
+                  "end_line": 1,
+                  "end_col": 214,
+                  "location": "1:199"
+                },
+                "text": "move meetup east",
+                "token": "meetup",
+                "value": "east",
+                "value_raw": "east"
+              },
+              {
+                "id": "n12",
+                "kind": "wait",
+                "span": {
+                  "start": 216,
+                  "end": 236,
+                  "line": 1,
+                  "col": 217,
+                  "end_line": 1,
+                  "end_col": 236,
+                  "location": "1:217"
+                },
+                "text": "wait group at meetup",
+                "actor": "group",
+                "token": "meetup"
+              },
+              {
+                "id": "n13",
+                "kind": "check",
+                "span": {
+                  "start": 238,
+                  "end": 261,
+                  "line": 1,
+                  "col": 239,
+                  "end_line": 1,
+                  "end_col": 261,
+                  "location": "1:239"
+                },
+                "text": "check transfer within 8",
+                "metric": "transfer",
+                "bound": 8.0,
+                "op": "le"
+              },
+              {
+                "id": "n15",
+                "kind": "probe_decl",
+                "span": {
+                  "start": 264,
+                  "end": 298,
+                  "line": 2,
+                  "col": 1,
+                  "end_line": 2,
+                  "end_col": 34,
+                  "location": "2:1"
+                },
+                "text": "probe transfer, wait_time, ambient",
+                "names": [
+                  "transfer",
+                  "wait_time",
+                  "ambient"
+                ]
+              }
+            ],
+            "receipt_corroboration": [
+              {
+                "token": "meetup",
+                "receipt_value": "east",
+                "replay_value": "east",
+                "match": true,
+                "origin": "scenario.json#/runs/1/meetup"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "run_verdicts": {
+      "b_old": {
+        "missed_meetup": {
+          "target": "missed_meetup",
+          "status": "confirmed",
+          "value": true,
+          "title": "确认错过约定集合点",
+          "summary": "group 的 wait 实际绑定 'east'，不同于约定集合点 'west'；差异由 lead 在此前改写同一共享对象造成。",
+          "chain": [
+            {
+              "seq": 3,
+              "node_id": "n3",
+              "kind": "share",
+              "summary": "声明共享集结对象 meetup，约定初始地点 'west'",
+              "refs": []
+            },
+            {
+              "seq": 6,
+              "node_id": "n11",
+              "kind": "condition_choice",
+              "summary": "选择条件 lead.crosses 求值为 True，then 分支被采用",
+              "refs": [
+                {
+                  "ref": "lead.crosses",
+                  "kind": "input_field",
+                  "origin": "/runs/0/lead/crosses",
+                  "value": true,
+                  "span": {
+                    "start": 180,
+                    "end": 192,
+                    "line": 1,
+                    "col": 181,
+                    "end_line": 1,
+                    "end_col": 192,
+                    "location": "1:181"
+                  },
+                  "model_validated": true
+                }
+              ]
+            },
+            {
+              "seq": 7,
+              "node_id": "n10",
+              "kind": "shared_rewrite",
+              "summary": "演员 lead 在 t=3 把共享对象 meetup 从 'west' 改写为 'east'（版本 v1，来源 0 号时间线记录）",
+              "refs": []
+            },
+            {
+              "seq": 8,
+              "node_id": "n12",
+              "kind": "wait_bind",
+              "summary": "演员 group 在 t=5 执行 wait at meetup，动态读到当前值 'east'（读取版本 v1，写入者 lead）",
+              "refs": []
+            }
+          ],
+          "preconditions": [
+            {
+              "kind": "input_choice",
+              "condition": "lead.crosses",
+              "required_value": true,
+              "observed_value": true,
+              "ref": "lead.crosses",
+              "origin": "/runs/0/lead/crosses",
+              "reason": "只有条件为真，lead 的 move 改写才在本路径可达"
+            },
+            {
+              "kind": "ordering_relation",
+              "relation": "rewrite_before_wait",
+              "rewrite_at": 3,
+              "wait_at": 5,
+              "rewrite_node": "n10",
+              "wait_node": "n12",
+              "origin": "scenario.json#/runs/b_old/times",
+              "reason": "共享对象的改写必须先于 group 的 wait 动态绑定，才会改变等待地点"
+            },
+            {
+              "kind": "shared_object_identity",
+              "token": "meetup",
+              "agreed_value": "west",
+              "reason": "assign 建立的约定地点与 share 的是同一个引用对象"
+            }
+          ],
+          "metrics": {
+            "agreed_place": "west",
+            "waited_place": "east",
+            "rewrite_before_wait": true,
+            "order": [
+              "action_move",
+              "wait_bind"
+            ],
+            "path_order": [
+              "move@t=3 lead 改写 meetup: 'west'→'east'",
+              "wait@t=5 group at meetup 绑定 'east'"
+            ],
+            "receipt": {
+              "token": "meetup",
+              "receipt_value": "east",
+              "replay_value": "east",
+              "match": true,
+              "origin": "scenario.json#/runs/0/meetup"
+            }
+          },
+          "world_id": "confirmed",
+          "run_id": "b_old",
+          "ordering": {
+            "status": "confirmed",
+            "basis": "按 times 时间戳升序确认动作先后",
+            "events": [
+              {
+                "seq": 0,
+                "op": "move",
+                "t": 3,
+                "raw": [
+                  "move",
+                  3
+                ]
+              },
+              {
+                "seq": 1,
+                "op": "wait",
+                "t": 5,
+                "raw": [
+                  "wait",
+                  5
+                ]
+              }
+            ],
+            "worlds": []
+          }
+        },
+        "shorter_wait": {
+          "target": "shorter_wait",
+          "run_id": "b_old",
+          "status": "recorded",
+          "title": "目标 shorter_wait 的单运行观测事实",
+          "summary": "该目标为对照型结论，需在 comparison 中跨运行核定。",
+          "metrics": {
+            "probes": {
+              "transfer": 5,
+              "wait_time": 5,
+              "ambient": null
+            },
+            "checks": [
+              {
+                "node_id": "n13",
+                "metric": "transfer",
+                "value": 5,
+                "op": "le",
+                "bound": 8.0,
+                "passed": true,
+                "span": {
+                  "start": 238,
+                  "end": 261,
+                  "line": 1,
+                  "col": 239,
+                  "end_line": 1,
+                  "end_col": 261,
+                  "location": "1:239"
+                }
+              }
+            ],
+            "events": [
+              {
+                "kind": "action_move",
+                "node_id": "n10",
+                "at_time": 3,
+                "op": null
+              },
+              {
+                "kind": "wait_bind",
+                "node_id": "n12",
+                "at_time": 5,
+                "op": null
+              },
+              {
+                "kind": "check",
+                "node_id": "n13",
+                "at_time": null,
+                "op": "le"
+              }
+            ]
+          },
+          "ordering": {
+            "status": "confirmed",
+            "basis": "按 times 时间戳升序确认动作先后",
+            "events": [
+              {
+                "seq": 0,
+                "op": "move",
+                "t": 3,
+                "raw": [
+                  "move",
+                  3
+                ]
+              },
+              {
+                "seq": 1,
+                "op": "wait",
+                "t": 5,
+                "raw": [
+                  "wait",
+                  5
+                ]
+              }
+            ],
+            "worlds": []
+          }
+        }
+      },
+      "b_rev": {
+        "missed_meetup": {
+          "target": "missed_meetup",
+          "status": "confirmed",
+          "value": true,
+          "title": "确认错过约定集合点",
+          "summary": "group 的 wait 实际绑定 'east'，不同于约定集合点 'west'；差异由 lead 在此前改写同一共享对象造成。",
+          "chain": [
+            {
+              "seq": 3,
+              "node_id": "n3",
+              "kind": "share",
+              "summary": "声明共享集结对象 meetup，约定初始地点 'west'",
+              "refs": []
+            },
+            {
+              "seq": 6,
+              "node_id": "n11",
+              "kind": "condition_choice",
+              "summary": "选择条件 lead.crosses 求值为 True，then 分支被采用",
+              "refs": [
+                {
+                  "ref": "lead.crosses",
+                  "kind": "input_field",
+                  "origin": "/runs/1/lead/crosses",
+                  "value": true,
+                  "span": {
+                    "start": 180,
+                    "end": 192,
+                    "line": 1,
+                    "col": 181,
+                    "end_line": 1,
+                    "end_col": 192,
+                    "location": "1:181"
+                  },
+                  "model_validated": true
+                }
+              ]
+            },
+            {
+              "seq": 7,
+              "node_id": "n10",
+              "kind": "shared_rewrite",
+              "summary": "演员 lead 在 t=2 把共享对象 meetup 从 'west' 改写为 'east'（版本 v1，来源 0 号时间线记录）",
+              "refs": []
+            },
+            {
+              "seq": 8,
+              "node_id": "n12",
+              "kind": "wait_bind",
+              "summary": "演员 group 在 t=4 执行 wait at meetup，动态读到当前值 'east'（读取版本 v1，写入者 lead）",
+              "refs": []
+            }
+          ],
+          "preconditions": [
+            {
+              "kind": "input_choice",
+              "condition": "lead.crosses",
+              "required_value": true,
+              "observed_value": true,
+              "ref": "lead.crosses",
+              "origin": "/runs/1/lead/crosses",
+              "reason": "只有条件为真，lead 的 move 改写才在本路径可达"
+            },
+            {
+              "kind": "ordering_relation",
+              "relation": "rewrite_before_wait",
+              "rewrite_at": 2,
+              "wait_at": 4,
+              "rewrite_node": "n10",
+              "wait_node": "n12",
+              "origin": "scenario.json#/runs/b_rev/times",
+              "reason": "共享对象的改写必须先于 group 的 wait 动态绑定，才会改变等待地点"
+            },
+            {
+              "kind": "shared_object_identity",
+              "token": "meetup",
+              "agreed_value": "west",
+              "reason": "assign 建立的约定地点与 share 的是同一个引用对象"
+            }
+          ],
+          "metrics": {
+            "agreed_place": "west",
+            "waited_place": "east",
+            "rewrite_before_wait": true,
+            "order": [
+              "action_move",
+              "wait_bind"
+            ],
+            "path_order": [
+              "move@t=2 lead 改写 meetup: 'west'→'east'",
+              "wait@t=4 group at meetup 绑定 'east'"
+            ],
+            "receipt": {
+              "token": "meetup",
+              "receipt_value": "east",
+              "replay_value": "east",
+              "match": true,
+              "origin": "scenario.json#/runs/1/meetup"
+            }
+          },
+          "world_id": "confirmed",
+          "run_id": "b_rev",
+          "ordering": {
+            "status": "confirmed",
+            "basis": "按 times 时间戳升序确认动作先后",
+            "events": [
+              {
+                "seq": 0,
+                "op": "move",
+                "t": 2,
+                "raw": [
+                  "move",
+                  2
+                ]
+              },
+              {
+                "seq": 1,
+                "op": "wait",
+                "t": 4,
+                "raw": [
+                  "wait",
+                  4
+                ]
+              }
+            ],
+            "worlds": []
+          }
+        },
+        "shorter_wait": {
+          "target": "shorter_wait",
+          "run_id": "b_rev",
+          "status": "recorded",
+          "title": "目标 shorter_wait 的单运行观测事实",
+          "summary": "该目标为对照型结论，需在 comparison 中跨运行核定。",
+          "metrics": {
+            "probes": {
+              "transfer": 4,
+              "wait_time": 4,
+              "ambient": null
+            },
+            "checks": [
+              {
+                "node_id": "n13",
+                "metric": "transfer",
+                "value": 4,
+                "op": "le",
+                "bound": 8.0,
+                "passed": true,
+                "span": {
+                  "start": 238,
+                  "end": 261,
+                  "line": 1,
+                  "col": 239,
+                  "end_line": 1,
+                  "end_col": 261,
+                  "location": "1:239"
+                }
+              }
+            ],
+            "events": [
+              {
+                "kind": "action_move",
+                "node_id": "n10",
+                "at_time": 2,
+                "op": null
+              },
+              {
+                "kind": "wait_bind",
+                "node_id": "n12",
+                "at_time": 4,
+                "op": null
+              },
+              {
+                "kind": "check",
+                "node_id": "n13",
+                "at_time": null,
+                "op": "le"
+              }
+            ]
+          },
+          "ordering": {
+            "status": "confirmed",
+            "basis": "按 times 时间戳升序确认动作先后",
+            "events": [
+              {
+                "seq": 0,
+                "op": "move",
+                "t": 2,
+                "raw": [
+                  "move",
+                  2
+                ]
+              },
+              {
+                "seq": 1,
+                "op": "wait",
+                "t": 4,
+                "raw": [
+                  "wait",
+                  4
+                ]
+              }
+            ],
+            "worlds": []
+          }
+        }
+      }
+    },
+    "assessments": [
+      {
+        "classification": "reproduced",
+        "label": "结论在缩减场景复现，且关键因果前提未变",
+        "old_signature": {
+          "status": "confirmed",
+          "value": true,
+          "agreed_place": "west",
+          "waited_place": "east",
+          "rewrite_before_wait": true,
+          "order": [
+            "action_move",
+            "wait_bind"
+          ],
+          "receipt_match": true
+        },
+        "candidate_signature": {
+          "status": "confirmed",
+          "value": true,
+          "agreed_place": "west",
+          "waited_place": "east",
+          "rewrite_before_wait": true,
+          "order": [
+            "action_move",
+            "wait_bind"
+          ],
+          "receipt_match": true
+        },
+        "premise_changes": [],
+        "question": "missed_meetup",
+        "old_verdict": {
+          "target": "missed_meetup",
+          "status": "confirmed",
+          "value": true,
+          "title": "确认错过约定集合点",
+          "summary": "group 的 wait 实际绑定 'east'，不同于约定集合点 'west'；差异由 lead 在此前改写同一共享对象造成。",
+          "chain": [
+            {
+              "seq": 3,
+              "node_id": "n3",
+              "kind": "share",
+              "summary": "声明共享集结对象 meetup，约定初始地点 'west'",
+              "refs": []
+            },
+            {
+              "seq": 6,
+              "node_id": "n11",
+              "kind": "condition_choice",
+              "summary": "选择条件 lead.crosses 求值为 True，then 分支被采用",
+              "refs": [
+                {
+                  "ref": "lead.crosses",
+                  "kind": "input_field",
+                  "origin": "/runs/0/lead/crosses",
+                  "value": true,
+                  "span": {
+                    "start": 180,
+                    "end": 192,
+                    "line": 1,
+                    "col": 181,
+                    "end_line": 1,
+                    "end_col": 192,
+                    "location": "1:181"
+                  },
+                  "model_validated": true
+                }
+              ]
+            },
+            {
+              "seq": 7,
+              "node_id": "n10",
+              "kind": "shared_rewrite",
+              "summary": "演员 lead 在 t=3 把共享对象 meetup 从 'west' 改写为 'east'（版本 v1，来源 0 号时间线记录）",
+              "refs": []
+            },
+            {
+              "seq": 8,
+              "node_id": "n12",
+              "kind": "wait_bind",
+              "summary": "演员 group 在 t=5 执行 wait at meetup，动态读到当前值 'east'（读取版本 v1，写入者 lead）",
+              "refs": []
+            }
+          ],
+          "preconditions": [
+            {
+              "kind": "input_choice",
+              "condition": "lead.crosses",
+              "required_value": true,
+              "observed_value": true,
+              "ref": "lead.crosses",
+              "origin": "/runs/0/lead/crosses",
+              "reason": "只有条件为真，lead 的 move 改写才在本路径可达"
+            },
+            {
+              "kind": "ordering_relation",
+              "relation": "rewrite_before_wait",
+              "rewrite_at": 3,
+              "wait_at": 5,
+              "rewrite_node": "n10",
+              "wait_node": "n12",
+              "origin": "scenario.json#/runs/b_old/times",
+              "reason": "共享对象的改写必须先于 group 的 wait 动态绑定，才会改变等待地点"
+            },
+            {
+              "kind": "shared_object_identity",
+              "token": "meetup",
+              "agreed_value": "west",
+              "reason": "assign 建立的约定地点与 share 的是同一个引用对象"
+            }
+          ],
+          "metrics": {
+            "agreed_place": "west",
+            "waited_place": "east",
+            "rewrite_before_wait": true,
+            "order": [
+              "action_move",
+              "wait_bind"
+            ],
+            "path_order": [
+              "move@t=3 lead 改写 meetup: 'west'→'east'",
+              "wait@t=5 group at meetup 绑定 'east'"
+            ],
+            "receipt": {
+              "token": "meetup",
+              "receipt_value": "east",
+              "replay_value": "east",
+              "match": true,
+              "origin": "scenario.json#/runs/0/meetup"
+            }
+          },
+          "world_id": "confirmed",
+          "run_id": "b_old",
+          "ordering": {
+            "status": "confirmed",
+            "basis": "按 times 时间戳升序确认动作先后",
+            "events": [
+              {
+                "seq": 0,
+                "op": "move",
+                "t": 3,
+                "raw": [
+                  "move",
+                  3
+                ]
+              },
+              {
+                "seq": 1,
+                "op": "wait",
+                "t": 5,
+                "raw": [
+                  "wait",
+                  5
+                ]
+              }
+            ],
+            "worlds": []
+          }
+        },
+        "candidate_verdict": {
+          "target": "missed_meetup",
+          "status": "confirmed",
+          "value": true,
+          "title": "确认错过约定集合点",
+          "summary": "group 的 wait 实际绑定 'east'，不同于约定集合点 'west'；差异由 lead 在此前改写同一共享对象造成。",
+          "chain": [
+            {
+              "seq": 3,
+              "node_id": "n3",
+              "kind": "share",
+              "summary": "声明共享集结对象 meetup，约定初始地点 'west'",
+              "refs": []
+            },
+            {
+              "seq": 6,
+              "node_id": "n11",
+              "kind": "condition_choice",
+              "summary": "选择条件 lead.crosses 求值为 True，then 分支被采用",
+              "refs": [
+                {
+                  "ref": "lead.crosses",
+                  "kind": "input_field",
+                  "origin": "/runs/1/lead/crosses",
+                  "value": true,
+                  "span": {
+                    "start": 180,
+                    "end": 192,
+                    "line": 1,
+                    "col": 181,
+                    "end_line": 1,
+                    "end_col": 192,
+                    "location": "1:181"
+                  },
+                  "model_validated": true
+                }
+              ]
+            },
+            {
+              "seq": 7,
+              "node_id": "n10",
+              "kind": "shared_rewrite",
+              "summary": "演员 lead 在 t=2 把共享对象 meetup 从 'west' 改写为 'east'（版本 v1，来源 0 号时间线记录）",
+              "refs": []
+            },
+            {
+              "seq": 8,
+              "node_id": "n12",
+              "kind": "wait_bind",
+              "summary": "演员 group 在 t=4 执行 wait at meetup，动态读到当前值 'east'（读取版本 v1，写入者 lead）",
+              "refs": []
+            }
+          ],
+          "preconditions": [
+            {
+              "kind": "input_choice",
+              "condition": "lead.crosses",
+              "required_value": true,
+              "observed_value": true,
+              "ref": "lead.crosses",
+              "origin": "/runs/1/lead/crosses",
+              "reason": "只有条件为真，lead 的 move 改写才在本路径可达"
+            },
+            {
+              "kind": "ordering_relation",
+              "relation": "rewrite_before_wait",
+              "rewrite_at": 2,
+              "wait_at": 4,
+              "rewrite_node": "n10",
+              "wait_node": "n12",
+              "origin": "scenario.json#/runs/b_rev/times",
+              "reason": "共享对象的改写必须先于 group 的 wait 动态绑定，才会改变等待地点"
+            },
+            {
+              "kind": "shared_object_identity",
+              "token": "meetup",
+              "agreed_value": "west",
+              "reason": "assign 建立的约定地点与 share 的是同一个引用对象"
+            }
+          ],
+          "metrics": {
+            "agreed_place": "west",
+            "waited_place": "east",
+            "rewrite_before_wait": true,
+            "order": [
+              "action_move",
+              "wait_bind"
+            ],
+            "path_order": [
+              "move@t=2 lead 改写 meetup: 'west'→'east'",
+              "wait@t=4 group at meetup 绑定 'east'"
+            ],
+            "receipt": {
+              "token": "meetup",
+              "receipt_value": "east",
+              "replay_value": "east",
+              "match": true,
+              "origin": "scenario.json#/runs/1/meetup"
+            }
+          },
+          "world_id": "confirmed",
+          "run_id": "b_rev",
+          "ordering": {
+            "status": "confirmed",
+            "basis": "按 times 时间戳升序确认动作先后",
+            "events": [
+              {
+                "seq": 0,
+                "op": "move",
+                "t": 2,
+                "raw": [
+                  "move",
+                  2
+                ]
+              },
+              {
+                "seq": 1,
+                "op": "wait",
+                "t": 4,
+                "raw": [
+                  "wait",
+                  4
+                ]
+              }
+            ],
+            "worlds": []
+          }
+        }
+      },
+      {
+        "question": "shorter_wait",
+        "classification": "reproduced",
+        "label": "时序收益在对照运行的实际差异中复现，且不依赖集合点顺序前提",
+        "verdict": {
+          "target": "shorter_wait",
+          "status": "confirmed",
+          "value": true,
+          "title": "转场等待确实缩短",
+          "summary": "转场完成时刻 transfer：b_old=5 分钟 → b_rev=4 分钟，实际缩短 1 分钟；wait_time 观测点 5 → 4（差 1）。",
+          "chain": [
+            {
+              "seq": 7,
+              "node_id": "n10",
+              "kind": "action_move",
+              "summary": "b_old / action_move：token='meetup', at_time=3, before='west', after='east'",
+              "refs": []
+            },
+            {
+              "seq": 8,
+              "node_id": "n12",
+              "kind": "wait_bind",
+              "summary": "b_old / wait_bind：token='meetup', at_time=5, bound_place='east'",
+              "refs": []
+            },
+            {
+              "seq": 11,
+              "node_id": "n13",
+              "kind": "check",
+              "summary": "b_old / check：metric='transfer', value=5, op='le', bound=8.0, passed=True",
+              "refs": []
+            },
+            {
+              "seq": 7,
+              "node_id": "n10",
+              "kind": "action_move",
+              "summary": "b_rev / action_move：token='meetup', at_time=2, before='west', after='east'",
+              "refs": []
+            },
+            {
+              "seq": 8,
+              "node_id": "n12",
+              "kind": "wait_bind",
+              "summary": "b_rev / wait_bind：token='meetup', at_time=4, bound_place='east'",
+              "refs": []
+            },
+            {
+              "seq": 11,
+              "node_id": "n13",
+              "kind": "check",
+              "summary": "b_rev / check：metric='transfer', value=4, op='le', bound=8.0, passed=True",
+              "refs": []
+            }
+          ],
+          "preconditions": [
+            {
+              "kind": "timeline_observations",
+              "reason": "差异完全由 times 时间戳观测决定，不依赖集合点先后前提",
+              "old_run": "b_old",
+              "candidate_run": "b_rev"
+            }
+          ],
+          "metrics": {
+            "transfer_old": 5,
+            "transfer_candidate": 4,
+            "delta_minutes": 1,
+            "wait_time_old": 5,
+            "wait_time_candidate": 4,
+            "wait_time_delta": 1,
+            "checks_old": [
+              {
+                "node_id": "n13",
+                "metric": "transfer",
+                "value": 5,
+                "op": "le",
+                "bound": 8.0,
+                "passed": true,
+                "span": {
+                  "start": 238,
+                  "end": 261,
+                  "line": 1,
+                  "col": 239,
+                  "end_line": 1,
+                  "end_col": 261,
+                  "location": "1:239"
+                }
+              }
+            ],
+            "checks_candidate": [
+              {
+                "node_id": "n13",
+                "metric": "transfer",
+                "value": 4,
+                "op": "le",
+                "bound": 8.0,
+                "passed": true,
+                "span": {
+                  "start": 238,
+                  "end": 261,
+                  "line": 1,
+                  "col": 239,
+                  "end_line": 1,
+                  "end_col": 261,
+                  "location": "1:239"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "prior_review": [
+      {
+        "ref": "RE2",
+        "run": "b_old",
+        "scope": [
+          "missed_meetup"
+        ],
+        "linked_contract": "mapB-v1",
+        "checks": [
+          {
+            "target": "missed_meetup",
+            "status": "confirmed",
+            "value": true,
+            "title": "确认错过约定集合点",
+            "summary": "group 的 wait 实际绑定 'east'，不同于约定集合点 'west'；差异由 lead 在此前改写同一共享对象造成。",
+            "chain_length": 4
+          }
+        ],
+        "verified": true
+      }
+    ],
+    "blocking_decision": {
+      "decision": "block_formal_trial",
+      "conclusion": "旧反例的因果前提在修订候选运行中仍然成立，旧反例可以阻止该建议进入正式试行。",
+      "items": [
+        {
+          "prior_ref": "RE2",
+          "prior_run": "b_old",
+          "target": "missed_meetup",
+          "prior_verified_on_its_run": true,
+          "chain_on_candidate": {
+            "replayable": true,
+            "basis": "候选运行仍满足 move 先于 wait 的改写链",
+            "signature": {
+              "status": "confirmed",
+              "value": true,
+              "agreed_place": "west",
+              "waited_place": "east",
+              "rewrite_before_wait": true,
+              "order": [
+                "action_move",
+                "wait_bind"
+              ],
+              "receipt_match": true
+            }
+          }
+        }
+      ],
+      "separate_approvals": [
+        {
+          "target": "missed_meetup",
+          "decision": "do_not_approve",
+          "basis": "旧反例链在修订版仍复现，该建议不能进入正式试行"
+        },
+        {
+          "target": "shorter_wait",
+          "decision": "approve_separately",
+          "basis": "时序收益在对照运行的实际差异中复现，且不依赖集合点顺序前提",
+          "actual_delta_minutes": 1,
+          "boundary": "仅核准计时收益部分；不覆盖集合点安全前提"
+        }
+      ],
+      "replay_boundary": {
+        "package_folder": "/workspace/fixtures/script_b",
+        "source_sha256": "02d48ed08506afd521dda1942bba7487b65b0b385c1a46d4c7e73c3c272fc40f",
+        "scenario_sha256": "4421899a3ac682a29801de51b43608e3d79aaf76a9d60604b3392a9bcfdae3e0",
+        "comparison_old": "b_old",
+        "comparison_candidate": "b_rev",
+        "replay_runs": [
+          "b_old",
+          "b_rev"
+        ],
+        "tool": "scenelang 1.0.0",
+        "rule": "结论仅在上述字节指纹与运行记录构成的重放边界内有效；换脚本/换对照运行必须重新编译与核定。"
+      },
+      "note": "本核定只处理‘旧反例能否阻止当前修订建议’；不替代正式试行的安全审查。"
+    },
+    "residual_uncertainty": []
+  },
+  "expected": {
+    "runs": {
+      "b_old": {
+        "ordering_status": "confirmed",
+        "aggregate": {
+          "status": "confirmed",
+          "value": true
+        },
+        "worlds": [
+          {
+            "status": "confirmed",
+            "value": true
+          }
+        ]
+      },
+      "b_rev": {
+        "ordering_status": "confirmed",
+        "aggregate": {
+          "status": "confirmed",
+          "value": true
+        },
+        "worlds": [
+          {
+            "status": "confirmed",
+            "value": true
+          }
+        ]
+      }
+    },
+    "assessments": [
+      {
+        "question": "missed_meetup",
+        "classification": "reproduced",
+        "old": {
+          "status": "confirmed",
+          "value": true
+        },
+        "candidate": {
+          "status": "confirmed",
+          "value": true
+        },
+        "premise_changes": []
+      },
+      {
+        "question": "shorter_wait",
+        "classification": "reproduced",
+        "delta_minutes": 1,
+        "transfer_old": 5,
+        "transfer_candidate": 4
+      }
+    ],
+    "blocking_decision": "block_formal_trial",
+    "blocking_items": [
+      {
+        "prior_ref": "RE2",
+        "target": "missed_meetup",
+        "chain_on_candidate": true
+      }
+    ],
+    "separate_approvals": [
+      {
+        "target": "missed_meetup",
+        "decision": "do_not_approve"
+      },
+      {
+        "target": "shorter_wait",
+        "decision": "approve_separately"
+      }
+    ]
+  }
+}

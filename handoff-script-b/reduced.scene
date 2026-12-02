@@ -1,0 +1,21 @@
+# ============================================================
+# 缩减场景程序（由 scenelang 按指定结论的依赖锥编译生成）
+# 来源: source.txt
+# 原始源码 sha256: 02d48ed08506afd521dda1942bba7487b65b0b385c1a46d4c7e73c3c272fc40f
+# 目标结论: missed_meetup, shorter_wait
+# 下列语句均为 source.txt 对应区间的逐字保留；坐标见 evidence.json
+# 已保留登记模型前置约束 mapB（见 evidence.json:model，重放时强制校验）
+# =============================================================
+scene gala {
+  # @src n1 source.txt:1:14
+  assign lead, group to west;
+  # @src n3 source.txt:1:75
+  share token meetup;
+  # @src n11 source.txt:1:178
+  if lead.crosses then move meetup east;
+  # @src n12 source.txt:1:217
+  wait group at meetup;
+  # @src n13 source.txt:1:239
+  check transfer within 8;
+}
+probe transfer, wait_time

@@ -1,0 +1,31 @@
+{
+  "format": "scenelang-handoff-manifest/1",
+  "tool": "scenelang 1.0.0",
+  "files": {
+    "README_复核说明.md": "6d9444fcfea130cd25a0f5a1fd046751acd6489c51b44be32bc3eaf490421119",
+    "evidence.json": "58f298b42bd380d9c7f48cd08ae596d446c7f52a01d368fcd2a4a2ad2d8404fd",
+    "original/manifest.json": "c5ec9b15914b9d8cceef1bfb740c97b58847c06e5ca4744f45202dfbdb8e5c9a",
+    "original/scenario.json": "4421899a3ac682a29801de51b43608e3d79aaf76a9d60604b3392a9bcfdae3e0",
+    "original/source.txt": "02d48ed08506afd521dda1942bba7487b65b0b385c1a46d4c7e73c3c272fc40f",
+    "reduced.scene": "888ef997f2959da9551c35f635a79bee3b2d8b728d0e4e894ff65c91bbfeebb6",
+    "reduced_program.py": "0d810395799808160933cd5f0ea2622f7a62026ae2bd672ccd4e30ff7b8cb3ec",
+    "report.md": "973555287da39f746001d084ace5ee8b1b406c321e96212d91c0f5896a18e26e",
+    "review.py": "a6b7b9865bd18ddbd3ec6f00f1bcd43668e7f4c3ab1316a3f1042f14014889b0",
+    "runtime/scenelang/__init__.py": "d97417ba0110701be37ea91d96e16bfdd402dc645ab8066a0429c3a1d863cf18",
+    "runtime/scenelang/__main__.py": "fc81d3fd5df8ae72706d0ff0d814f838dd31b82d2bf191d616e4bfbcaa345615",
+    "runtime/scenelang/analysis.py": "a8967322cd006c6245bde415671ad6f1bf41ef2d3042ffa6b8fd9d793b590748",
+    "runtime/scenelang/ast_nodes.py": "887cc656086ede765df2b9349f2ab2b0f625368399358133b576f2c15606e05d",
+    "runtime/scenelang/cli.py": "475e40f830ebb5cbc2f50f07b85116e7c4e25bfa9beb66bfb47124e899a8ee9f",
+    "runtime/scenelang/conclusions.py": "23a40260d99ff9116e3d0d65e675d651594f0145f97faf3be30c8dee2c5d2a7c",
+    "runtime/scenelang/gateway.py": "dda88b4dc028d861bc1b41101295c4d7b68afcfefa9ed0b6e3ca399034fecd6e",
+    "runtime/scenelang/handoff.py": "5ab8cb14063da97127b823e46fd2b41f901ce34aa77cbaff438b75ccea39d7c2",
+    "runtime/scenelang/lexer.py": "f1721e86e060cb4aacfc3dc47df1a9c72e981dab2af169cf5e6ce03ff90c2898",
+    "runtime/scenelang/package.py": "4b7b7c5099d25c51ea74976d76cba35f832ea26f5ccbff2e97e0f2861b3cdc19",
+    "runtime/scenelang/parser.py": "3c2e0988ded5638f1bccc83e577ff4d437f3793c4a8c883d5c5a6eeb6e0dc30d",
+    "runtime/scenelang/runtime.py": "2e089d60877dd434b82344fd8ebf303ac463d463a4c872eb8b8e4b9d7e1f7c3d",
+    "runtime/scenelang/semantics.py": "eda75e346436932264493a5afe018664b06f161632b3745b20f2b287f259ec25",
+    "runtime/scenelang/slicer.py": "3f581ad3d0b19539923e15c1324b858e73b8bf307facc6e8fbe61305e43ffbec",
+    "runtime/scenelang/standalone.py": "de440cd74b6666c12d6c561492b9e36a48b21b6ebd816a18cd698e10d5a61417",
+    "runtime/scenelang/trace.py": "f789b1c9da3f6a80d8506f228a9af654477d046b8c4b1063a53ecd4848f5e240"
+  }
+}

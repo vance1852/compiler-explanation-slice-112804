@@ -1,0 +1,106 @@
+{
+  "runs": [
+    {
+      "id": "b_old",
+      "lead": {
+        "crosses": true
+      },
+      "group": {
+        "delay": 3
+      },
+      "staff": {
+        "night": true
+      },
+      "times": [
+        [
+          "move",
+          3
+        ],
+        [
+          "wait",
+          5
+        ]
+      ],
+      "meetup": "east",
+      "ops": [
+        "light-on",
+        "announce",
+        "irrelevant-light",
+        "move",
+        "wait",
+        "check"
+      ]
+    },
+    {
+      "id": "b_rev",
+      "lead": {
+        "crosses": true
+      },
+      "group": {
+        "delay": 3
+      },
+      "staff": {
+        "night": true
+      },
+      "times": [
+        [
+          "move",
+          2
+        ],
+        [
+          "wait",
+          4
+        ]
+      ],
+      "meetup": "east",
+      "ops": [
+        "light-on",
+        "announce",
+        "move",
+        "wait",
+        "check"
+      ]
+    }
+  ],
+  "models": {
+    "id": "mapB",
+    "valid_vars": [
+      "crosses",
+      "delay",
+      "night"
+    ],
+    "max_delay": 6,
+    "checks": [
+      {
+        "var": "lead.crosses",
+        "type": "bool"
+      },
+      {
+        "var": "group.delay",
+        "type": "int"
+      },
+      {
+        "var": "staff.night",
+        "type": "bool"
+      }
+    ]
+  },
+  "comparison": {
+    "old": "b_old",
+    "candidate": "b_rev",
+    "questions": [
+      "missed_meetup",
+      "shorter_wait"
+    ]
+  },
+  "prior": [
+    {
+      "ref": "RE2",
+      "run": "b_old",
+      "scope": [
+        "missed_meetup"
+      ],
+      "contract": "mapB-v1"
+    }
+  ]
+}

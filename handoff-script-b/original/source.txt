@@ -1,0 +1,2 @@
+scene gala { assign lead, group to west; assign staff, visitors to lobby; share token meetup; share token audio; switch light lobby; if staff.night then play announcement hall; if lead.crosses then move meetup east; wait group at meetup; check transfer within 8 }
+probe transfer, wait_time, ambient
